@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国際女性デー — お姉ちゃんへ 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@200;300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Rain canvas (drawn by js/rain.js) -->
+  <canvas id="rainCanvas"></canvas>
+
+  <!-- Tokyo skyline SVG -->
+  <svg id="skyline" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#0b0e18" stop-opacity="0"/>
+        <stop offset="60%"  stop-color="#101628" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#0b0e18" stop-opacity="1"/>
+      </linearGradient>
+    </defs>
+    <!-- Far background buildings -->
+    <rect x="0"    y="220" width="80"  height="180" fill="#131825" opacity="0.7"/>
+    <rect x="70"   y="180" width="60"  height="220" fill="#141929" opacity="0.7"/>
+    <rect x="120"  y="240" width="50"  height="160" fill="#111623"/>
+    <rect x="160"  y="200" width="70"  height="200" fill="#131825"/>
+    <rect x="210"  y="160" width="45"  height="240" fill="#141929"/>
+    <rect x="229"  y="120" width="3"   height="40"  fill="#1d2540"/>
+    <rect x="240"  y="140" width="2"   height="20"  fill="#1d2540"/>
+    <!-- Mid buildings -->
+    <rect x="250"  y="220" width="90"  height="180" fill="#111623"/>
+    <rect x="330"  y="170" width="55"  height="230" fill="#131825"/>
+    <rect x="375"  y="200" width="80"  height="200" fill="#111623"/>
+    <rect x="440"  y="145" width="65"  height="255" fill="#141929"/>
+    <!-- Tokyo Tower -->
+    <polygon points="560,80 575,400 545,400" fill="#1a1f35"/>
+    <rect x="555" y="78" width="4" height="8" fill="#ff6b9d" opacity="0.9"/>
+    <circle cx="560" cy="170" r="2" fill="#f5a623" opacity="0.7"/>
+    <circle cx="560" cy="250" r="2" fill="#f5a623" opacity="0.6"/>
+    <!-- More buildings -->
+    <rect x="590"  y="190" width="75"  height="210" fill="#111623"/>
+    <rect x="655"  y="150" width="50"  height="250" fill="#131825"/>
+    <rect x="695"  y="210" width="85"  height="190" fill="#141929"/>
+    <rect x="770"  y="170" width="60"  height="230" fill="#111623"/>
+    <rect x="820"  y="130" width="55"  height="270" fill="#131825"/>
+    <!-- Tall skyscraper -->
+    <rect x="870"  y="100" width="65"  height="300" fill="#0e1320"/>
+    <rect x="882"  y="98"  width="3"   height="10"  fill="#4ecdc4" opacity="0.8"/>
+    <rect x="950"  y="160" width="70"  height="240" fill="#111623"/>
+    <rect x="1010" y="200" width="55"  height="200" fill="#131825"/>
+    <rect x="1055" y="170" width="80"  height="230" fill="#111623"/>
+    <rect x="1125" y="145" width="60"  height="255" fill="#141929"/>
+    <rect x="1175" y="210" width="90"  height="190" fill="#111623"/>
+    <rect x="1255" y="180" width="55"  height="220" fill="#131825"/>
+    <rect x="1300" y="230" width="100" height="170" fill="#111623"/>
+    <!-- Amber windows -->
+    <rect x="335"  y="190" width="5" height="4" fill="#f5a623" opacity="0.7"/>
+    <rect x="344"  y="190" width="5" height="4" fill="#f5a623" opacity="0.5"/>
+    <rect x="335"  y="204" width="5" height="4" fill="#f5a623" opacity="0.4"/>
+    <rect x="395"  y="215" width="5" height="4" fill="#f5a623" opacity="0.8"/>
+    <rect x="405"  y="215" width="5" height="4" fill="#f5a623" opacity="0.6"/>
+    <rect x="445"  y="165" width="5" height="4" fill="#f5a623" opacity="0.7"/>
+    <rect x="455"  y="175" width="5" height="4" fill="#f5a623" opacity="0.5"/>
+    <rect x="605"  y="205" width="5" height="4" fill="#f5a623" opacity="0.8"/>
+    <rect x="615"  y="215" width="5" height="4" fill="#f5a623" opacity="0.5"/>
+    <rect x="660"  y="165" width="5" height="4" fill="#f5a623" opacity="0.6"/>
+    <rect x="825"  y="148" width="5" height="4" fill="#f5a623" opacity="0.7"/>
+    <rect x="836"  y="160" width="5" height="4" fill="#f5a623" opacity="0.5"/>
+    <!-- Neon pink / teal windows -->
+    <rect x="879"  y="115" width="6" height="5" fill="#ff6b9d" opacity="0.5"/>
+    <rect x="893"  y="130" width="6" height="5" fill="#ff6b9d" opacity="0.4"/>
+    <rect x="965"  y="175" width="5" height="4" fill="#4ecdc4" opacity="0.5"/>
+    <rect x="975"  y="185" width="5" height="4" fill="#4ecdc4" opacity="0.4"/>
+    <!-- Sky-to-building fade -->
+    <rect x="0" y="0" width="1400" height="400" fill="url(#skyGrad)"/>
+  </svg>
+
+  <!-- Atmosphere overlays -->
+  <div class="fog-layer"></div>
+  <div class="vignette"></div>
+  <div class="glass-pane"></div>
+
+  <!-- ══════════ INTRO SCREEN ══════════ -->
+  <div id="intro">
+    <div class="jp-title-wrap">
+      <div class="jp-vertical">
+        国際<br><span class="highlight">女性</span>の日
+      </div>
+      <div class="divider-vertical"></div>
+      <div class="en-subtitle">International<br>Women's Day</div>
+    </div>
+
+    <div class="dot-row">
+      <div class="dot" style="background:#f5a623; box-shadow:0 0 8px #f5a623;"></div>
+      <div class="dot" style="background:#f2a7bb; box-shadow:0 0 8px #f2a7bb; width:6px; height:6px;"></div>
+      <div class="dot" style="background:#4ecdc4; box-shadow:0 0 8px #4ecdc4;"></div>
+      <div class="dot" style="background:#f2a7bb; box-shadow:0 0 8px #f2a7bb; width:6px; height:6px;"></div>
+      <div class="dot" style="background:#f5a623; box-shadow:0 0 8px #f5a623;"></div>
+    </div>
+
+    <div class="intro-haiku">
+      桜の花びらのように<br>
+      <em>あなたは美しく、強く</em><br>
+      東京の空に舞い上がる
+    </div>
+
+    <div class="tap-prompt">✦ &nbsp; tap to open &nbsp; ✦</div>
+  </div>
+
+  <!-- ══════════ MAIN CARD ══════════ -->
+  <div id="main">
+    <div class="card">
+      <div class="top-glow"></div>
+
+      <div class="card-header">
+        <div class="header-jp">
+          国際女性デー<br>
+          お姉ちゃんへ
+        </div>
+        <div class="header-date">
+          MARCH 8<br>
+          2026<br>
+          東京より
+        </div>
+      </div>
+
+      <div class="card-headline">
+        <span class="hl-en">To My<br>Sister</span>
+        <span class="hl-jp">姉として、誇りに思います</span>
+      </div>
+
+      <div class="rule">
+        <div class="rule-line"></div>
+        <span class="rule-icon">🌸</span>
+        <div class="rule-line"></div>
+      </div>
+
+      <p class="card-msg">
+        Хайрт эгчдээ, Олон улсын эмэгтэйчүүдийн баярын мэнд хүргэе!
+        Эгч минь та бидэнд үргэлж хамгийн том дэмжлэг, зөвлөгөө, инээд баясал өгдөг.
+        Таны минь хүч чадал, ухаан, эелдэг сэтгэл биднийг үргэлж урам зоригтой байлгадаг.
+
+        Энэ өдөр тандаа эрүүл энх, аз жаргал, инээд баясал дүүрэн өдрүүдийг хүсэн ерөөе.
+        Хайртай шүү!
+      </p>
+
+      <div class="jp-msg">
+        <p class="jp-msg-text">
+          あなたのそばにいられなくても、<br>
+          <span class="jp-accent">いつも心の中で応援しています。</span><br>
+          今日は世界中の女性を祝う日。<br>
+          そして私は、あなたを祝います。
+        </p>
+      </div>
+
+      <div class="location-row">
+        <div class="location-dot"></div>
+        <span class="location-text">Tokyo, Japan &nbsp;·&nbsp; 東京都</span>
+      </div>
+
+      <div class="signature-row">
+        <div class="sig-from">
+          愛を込めて<br>
+          with all my love —
+        </div>
+        <div class="sig-love">Хайрт эгчдээ 🌸</div>
+      </div>
+
+      <div class="card-footer">
+        <span class="footer-char">桜</span>
+        <span class="footer-char">愛</span>
+        <span class="footer-char">力</span>
+        <span class="footer-char">美</span>
+        <span class="footer-char">夢</span>
+        <span class="footer-char">星</span>
+        <span class="footer-char">光</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music toggle -->
+  <button id="musicBtn" title="Toggle music">🎵</button>
+
+  <!-- Audio element — place your MP3 in audio/ folder -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="audio/merry-christmas-mr-lawrence.mp3" type="audio/mpeg">
+    <source src="audio/merry-christmas-mr-lawrence.ogg" type="audio/ogg">
+  </audio>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/rain.js"></script>
+  <script src="js/petals.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/music.js"></script>
+
+</body>
+</html>
